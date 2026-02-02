@@ -5,6 +5,10 @@
     src: /tmp/{{websocketd_package}}
     dest: /tmp/
     remote_src: yes
+- name: Stop Websocketd if running
+  become: true
+  shell: systemctl stop websocketd-osrf
+  ignore_errors: true
 - name: Install Websocketd
   become: true
   shell: cp /tmp/websocketd /usr/local/bin/
